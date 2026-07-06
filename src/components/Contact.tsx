@@ -28,30 +28,30 @@ export default function Contact() {
     };
 
     return (
-        <section className="py-20 px-6 bg-slate-900/30" id="contact">
-            <div className="max-w-6xl mx-auto">
+        <section className="py-20 md:py-24 px-6 bg-background relative" id="contact">
+            <div className="max-w-5xl mx-auto relative z-10">
                 <motion.div
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, margin: '-100px' }}
                     variants={staggerContainer}
-                    className="text-center mb-16"
+                    className="mb-16 md:mb-24 text-center md:text-left"
                 >
                     <motion.h2
                         variants={fadeInUp}
-                        className="text-4xl md:text-5xl font-bold mb-4 text-white"
+                        className="text-4xl md:text-6xl font-semibold mb-6 text-gradient tracking-tighter"
                     >
-                        Get In Touch
+                        Get In Touch.
                     </motion.h2>
                     <motion.p
                         variants={fadeInUp}
-                        className="text-slate-400 text-lg"
+                        className="text-muted text-lg max-w-xl leading-relaxed mx-auto md:mx-0"
                     >
-                        Let's discuss your next project
+                        Have a project in mind or want to discuss opportunities? Let's talk.
                     </motion.p>
                 </motion.div>
 
-                <div className="grid md:grid-cols-2 gap-12">
+                <div className="grid md:grid-cols-2 gap-16 md:gap-24">
                     {/* Contact Form */}
                     <motion.div
                         initial="hidden"
@@ -61,7 +61,7 @@ export default function Contact() {
                     >
                         <motion.form variants={fadeInUp} onSubmit={handleSubmit} className="space-y-6">
                             <div>
-                                <label htmlFor="name" className="block text-sm font-medium text-slate-300 mb-2">
+                                <label htmlFor="name" className="block text-sm font-medium text-muted uppercase tracking-widest mb-2">
                                     Name
                                 </label>
                                 <input
@@ -71,13 +71,13 @@ export default function Contact() {
                                     value={formData.name}
                                     onChange={handleChange}
                                     required
-                                    className="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-colors"
-                                    placeholder="Your name"
+                                    className="w-full px-4 py-3 bg-white/5 border border-white/10 text-foreground placeholder-zinc-500 focus:outline-none focus:border-indigo-500/50 focus:bg-white/10 transition-all rounded-lg"
+                                    placeholder="Jane Doe"
                                 />
                             </div>
 
                             <div>
-                                <label htmlFor="email" className="block text-sm font-medium text-slate-300 mb-2">
+                                <label htmlFor="email" className="block text-sm font-medium text-muted uppercase tracking-widest mb-2">
                                     Email
                                 </label>
                                 <input
@@ -87,13 +87,13 @@ export default function Contact() {
                                     value={formData.email}
                                     onChange={handleChange}
                                     required
-                                    className="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-colors"
-                                    placeholder="your.email@example.com"
+                                    className="w-full px-4 py-3 bg-white/5 border border-white/10 text-foreground placeholder-zinc-500 focus:outline-none focus:border-indigo-500/50 focus:bg-white/10 transition-all rounded-lg"
+                                    placeholder="jane@example.com"
                                 />
                             </div>
 
                             <div>
-                                <label htmlFor="message" className="block text-sm font-medium text-slate-300 mb-2">
+                                <label htmlFor="message" className="block text-sm font-medium text-muted uppercase tracking-widest mb-2">
                                     Message
                                 </label>
                                 <textarea
@@ -102,18 +102,18 @@ export default function Contact() {
                                     value={formData.message}
                                     onChange={handleChange}
                                     required
-                                    rows={5}
-                                    className="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-colors resize-none"
+                                    rows={4}
+                                    className="w-full px-4 py-3 bg-white/5 border border-white/10 text-foreground placeholder-zinc-500 focus:outline-none focus:border-indigo-500/50 focus:bg-white/10 transition-all rounded-lg resize-none"
                                     placeholder="Tell me about your project..."
                                 />
                             </div>
 
                             <button
                                 type="submit"
-                                className="w-full px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-blue-600/30 hover:shadow-blue-600/50"
+                                className="group w-full px-8 py-4 bg-white text-black hover:bg-zinc-200 font-medium transition-colors duration-300 flex items-center justify-center gap-3 rounded-lg shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:shadow-[0_0_20px_rgba(255,255,255,0.2)]"
                             >
-                                <Send className="w-5 h-5" />
                                 Send Message
+                                <Send className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                             </button>
                         </motion.form>
                     </motion.div>
@@ -126,26 +126,17 @@ export default function Contact() {
                         variants={staggerContainer}
                         className="space-y-6"
                     >
-                        <motion.div variants={fadeInUp}>
-                            <h3 className="text-2xl font-semibold text-white mb-6">
-                                Connect with me
-                            </h3>
-                            <p className="text-slate-400 mb-8">
-                                Feel free to reach out through any of these platforms. I'm always open to discussing new projects and opportunities.
-                            </p>
-                        </motion.div>
-
-                        <motion.div variants={fadeInUp} className="space-y-4">
+                        <motion.div variants={fadeInUp} className="space-y-6">
                             <a
-                                href="mailto:shantanavkapse@example.com"
-                                className="flex items-center gap-4 p-4 bg-slate-800/50 border border-slate-700 rounded-lg hover:border-blue-500/50 transition-all duration-300 group"
+                                href="mailto:shantanavkapse73@gmail.com"
+                                className="flex items-center gap-6 group glass-card p-6 md:p-8 transition-all duration-300 hover:-translate-y-2"
                             >
-                                <div className="w-12 h-12 bg-blue-500/10 rounded-lg flex items-center justify-center group-hover:bg-blue-500/20 transition-colors">
-                                    <Mail className="w-6 h-6 text-blue-400" />
+                                <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.05] group-hover:border-white/[0.1] transition-colors">
+                                    <Mail className="w-6 h-6 text-white/80" />
                                 </div>
                                 <div>
-                                    <div className="text-sm text-slate-400">Email</div>
-                                    <div className="text-white font-medium">shantanavkapse73@gmail.com</div>
+                                    <div className="text-xs font-medium text-muted uppercase tracking-widest mb-2">Email</div>
+                                    <div className="text-foreground font-medium group-hover:text-white transition-colors text-lg">shantanavkapse73@gmail.com</div>
                                 </div>
                             </a>
 
@@ -153,14 +144,14 @@ export default function Contact() {
                                 href="https://github.com/shantanavkapse"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-4 p-4 bg-slate-800/50 border border-slate-700 rounded-lg hover:border-blue-500/50 transition-all duration-300 group"
+                                className="flex items-center gap-6 group glass-card p-6 md:p-8 transition-all duration-300 hover:-translate-y-2"
                             >
-                                <div className="w-12 h-12 bg-blue-500/10 rounded-lg flex items-center justify-center group-hover:bg-blue-500/20 transition-colors">
-                                    <Github className="w-6 h-6 text-blue-400" />
+                                <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.05] group-hover:border-white/[0.1] transition-colors">
+                                    <Github className="w-6 h-6 text-white/80" />
                                 </div>
                                 <div>
-                                    <div className="text-sm text-slate-400">GitHub</div>
-                                    <div className="text-white font-medium">@shantanavKapse</div>
+                                    <div className="text-xs font-medium text-muted uppercase tracking-widest mb-2">GitHub</div>
+                                    <div className="text-foreground font-medium group-hover:text-white transition-colors text-lg">@shantanavKapse</div>
                                 </div>
                             </a>
 
@@ -168,14 +159,14 @@ export default function Contact() {
                                 href="https://linkedin.com/in/shantanav-kapse"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-4 p-4 bg-slate-800/50 border border-slate-700 rounded-lg hover:border-blue-500/50 transition-all duration-300 group"
+                                className="flex items-center gap-6 group glass-card p-6 md:p-8 transition-all duration-300 hover:-translate-y-2"
                             >
-                                <div className="w-12 h-12 bg-blue-500/10 rounded-lg flex items-center justify-center group-hover:bg-blue-500/20 transition-colors">
-                                    <Linkedin className="w-6 h-6 text-blue-400" />
+                                <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.05] group-hover:border-white/[0.1] transition-colors">
+                                    <Linkedin className="w-6 h-6 text-white/80" />
                                 </div>
                                 <div>
-                                    <div className="text-sm text-slate-400">LinkedIn</div>
-                                    <div className="text-white font-medium">shantanav-kapse</div>
+                                    <div className="text-xs font-medium text-muted uppercase tracking-widest mb-2">LinkedIn</div>
+                                    <div className="text-foreground font-medium group-hover:text-white transition-colors text-lg">shantanav-kapse</div>
                                 </div>
                             </a>
                         </motion.div>

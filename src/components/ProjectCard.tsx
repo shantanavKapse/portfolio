@@ -12,46 +12,40 @@ interface ProjectCardProps {
 
 export default function ProjectCard({ project }: ProjectCardProps) {
     return (
-        <Link href={`/projects/${project.slug}`}>
+        <Link href={`/projects/${project.slug}`} className="block group h-full">
             <motion.div
                 variants={fadeInUp}
-                whileHover={{ y: -6, transition: { duration: 0.2, ease: 'easeOut' } }}
-                className="bg-slate-800/50 backdrop-blur-sm border border-slate-700 rounded-xl p-8 hover:border-blue-500/50 transition-colors duration-200 group cursor-pointer h-full will-change-transform"
+                className="glass-card h-full p-8 md:p-10 flex flex-col gap-6 items-start transition-all duration-300 relative overflow-hidden hover:-translate-y-2"
             >
-                <div className="flex items-center gap-3 mb-4">
-                    <span className="px-3 py-1 bg-blue-500/10 text-blue-400 text-sm font-medium rounded-full border border-blue-500/20">
+                {/* Subtle hover gradient */}
+                <div className="absolute inset-0 bg-gradient-to-r from-white/0 to-transparent group-hover:from-white/[0.02] transition-colors duration-500 pointer-events-none" />
+                
+                <div className="w-full relative z-10 flex flex-col flex-grow">
+                    <p className="text-xs text-white/50 font-medium uppercase tracking-widest mb-4">
                         {project.category}
-                    </span>
-                </div>
+                    </p>
+                    <h3 className="text-2xl md:text-3xl font-medium text-foreground tracking-tight mb-4 group-hover:text-white transition-colors">
+                        {project.title}
+                    </h3>
+                    
+                    <p className="text-muted leading-relaxed font-light mb-8 text-base md:text-lg group-hover:text-zinc-300 transition-colors flex-grow">
+                        {project.summary}
+                    </p>
 
-                <h3 className="text-2xl font-bold mb-3 text-white group-hover:text-blue-400 transition-colors">
-                    {project.title}
-                </h3>
-
-                <p className="text-slate-400 leading-relaxed mb-6">
-                    {project.summary}
-                </p>
-
-                <div className="flex items-center gap-2 text-blue-400 font-medium group-hover:gap-3 transition-all">
-                    <span>View Case Study</span>
-                    <ArrowRight className="w-5 h-5" />
-                </div>
-
-                <div className="mt-6 pt-6 border-t border-slate-700">
-                    <div className="flex flex-wrap gap-2">
-                        {project.techStack.slice(0, 4).map((tech, index) => (
+                    <div className="flex flex-wrap gap-2 mb-8">
+                        {project.techStack.map((tech, index) => (
                             <span
                                 key={index}
-                                className="px-2 py-1 bg-slate-700/50 text-slate-300 text-xs rounded"
+                                className="px-3 py-1 bg-white/[0.03] border border-white/[0.05] rounded-full text-xs text-zinc-400 font-medium tracking-wide"
                             >
                                 {tech}
                             </span>
                         ))}
-                        {project.techStack.length > 4 && (
-                            <span className="px-2 py-1 bg-slate-700/50 text-slate-300 text-xs rounded">
-                                +{project.techStack.length - 4} more
-                            </span>
-                        )}
+                    </div>
+                    
+                    <div className="flex items-center gap-2 text-white/80 font-medium group-hover:gap-4 transition-all duration-300 mt-auto">
+                        <span className="text-sm uppercase tracking-widest">Case Study</span>
+                        <ArrowRight className="w-4 h-4" />
                     </div>
                 </div>
             </motion.div>

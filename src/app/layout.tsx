@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
+import Navbar from "@/components/Navbar";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -9,12 +10,12 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Shantanav Kapse | Backend Software Engineer",
+  title: "Shantanav Kapse | AI Software Engineer",
   description: "Professional portfolio showcasing backend engineering, AI/ML integration, and full-stack development expertise. Specialized in building scalable, production-ready systems.",
   keywords: ["Backend Developer", "Software Engineer", "Backend Engineering", "AI/ML", "Full-Stack Development", "FastAPI", "Django", "Next.js"],
   authors: [{ name: "Shantanav Kapse" }],
   openGraph: {
-    title: "Shantanav Kapse | Backend Software Engineer",
+    title: "Shantanav Kapse | AI Software Engineer",
     description: "Building Scalable Backends & AI-Powered Solutions",
     type: "website",
   },
@@ -28,6 +29,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${inter.className} antialiased`}>
+        <Navbar />
         {children}
         <Analytics />
       </body>
