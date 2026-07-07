@@ -24,7 +24,7 @@ const services = [
 
 export default function Services() {
     return (
-        <section className="py-24 md:py-32 px-6 relative bg-background overflow-hidden" id="services">
+        <section className="py-24 md:py-32 px-6 relative z-10 bg-transparent overflow-hidden" id="services">
             {/* Subtle background decoration */}
             <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/[0.1] to-transparent" />
             <div className="absolute -top-[300px] left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-primary/[0.03] rounded-full blur-[120px] pointer-events-none" />
@@ -66,7 +66,7 @@ export default function Services() {
                             <motion.div
                                 key={index}
                                 variants={fadeInUp}
-                                className={`glass-card p-8 md:p-10 relative group overflow-hidden transition-all duration-500 hover:-translate-y-2 h-full flex flex-col ${index === 0 ? "md:col-span-2 lg:col-span-1" : "md:col-span-1"}`}
+                                className={`glass-card p-8 md:p-10 relative group overflow-hidden hover:-translate-y-2 hover:scale-[1.02] h-full flex flex-col ${index === 0 ? "md:col-span-2 lg:col-span-1" : "md:col-span-1"}`}
                             >
                                 <div className="absolute inset-0 bg-gradient-to-br from-white/[0.03] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
                                 

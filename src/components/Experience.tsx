@@ -43,7 +43,7 @@ const experiences = [
 
 export default function Experience() {
     return (
-        <section className="py-20 md:py-24 px-6 bg-background relative overflow-hidden" id="experience">
+        <section className="py-20 md:py-24 px-6 bg-transparent relative z-10 overflow-hidden" id="experience">
             {/* Subtle background glow */}
             <div className="absolute top-1/2 right-0 translate-x-1/3 -translate-y-1/2 w-[500px] h-[500px] bg-indigo-500/5 rounded-full blur-[100px] pointer-events-none" />
 
@@ -89,8 +89,8 @@ export default function Experience() {
                                 {/* Timeline Dot */}
                                 <div className={`absolute left-[23px] md:left-[35px] top-10 w-2.5 h-2.5 rounded-full z-10 transition-all duration-300 ${exp.current ? 'bg-white shadow-[0_0_12px_rgba(255,255,255,0.8)]' : 'bg-white/10 border border-white/20'}`} />
 
-                                <div className="glass-card p-8 md:p-10 relative group overflow-hidden transition-all duration-300 hover:-translate-y-2 flex flex-col">
-                                    <div className="absolute inset-0 bg-gradient-to-r from-white/0 to-transparent group-hover:from-white/[0.02] transition-colors duration-500 pointer-events-none" />
+                                <div className="glass-card p-8 md:p-10 relative group overflow-hidden hover:-translate-y-2 hover:scale-[1.02] flex flex-col">
+                                    <div className="absolute inset-0 bg-gradient-to-r from-white/0 to-transparent group-hover:from-white/[0.04] transition-colors duration-500 pointer-events-none" />
                                     
                                     <div className="relative z-10 flex flex-col flex-grow">
                                         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">

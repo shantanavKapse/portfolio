@@ -7,7 +7,7 @@ import { fadeInUp, staggerContainer } from '@/lib/animations';
 
 export default function FeaturedProjects() {
     return (
-        <section className="py-20 md:py-24 px-6 relative bg-background" id="projects">
+        <section className="py-20 md:py-24 px-6 relative z-10 bg-transparent" id="projects">
             <div className="max-w-4xl mx-auto">
                 <motion.div
                     initial="hidden"

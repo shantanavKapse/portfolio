@@ -1,18 +1,10 @@
 'use client';
 
-import { motion, useMotionValue, useMotionTemplate } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import { fadeInUp, staggerContainer } from '@/lib/animations';
 
 export default function Hero() {
-    const mouseX = useMotionValue(0);
-    const mouseY = useMotionValue(0);
-
-    const handleMouseMove = ({ clientX, clientY, currentTarget }: React.MouseEvent) => {
-        const { left, top } = currentTarget.getBoundingClientRect();
-        mouseX.set(clientX - left);
-        mouseY.set(clientY - top);
-    };
 
     const scrollToProjects = () => {
         document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
@@ -24,27 +16,8 @@ export default function Hero() {
 
     return (
         <section 
-            className="min-h-screen flex flex-col justify-center px-6 pt-32 pb-20 relative overflow-hidden bg-background"
-            onMouseMove={handleMouseMove}
+            className="min-h-screen flex flex-col justify-center px-6 pt-32 pb-20 relative overflow-hidden bg-transparent"
         >
-            {/* Background Layer */}
-            <div className="absolute inset-0 bg-grid opacity-20 pointer-events-none" />
-            <div className="noise-overlay absolute inset-0 z-0" />
-            
-            {/* Main Screen Background Animation */}
-            <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                {/* Floating Orbs - More Subtle */}
-                <div className="absolute top-[10%] left-[20%] w-[40%] h-[40%] rounded-full bg-primary/[0.03] blur-[100px] bg-shape1" />
-                <div className="absolute bottom-[10%] right-[20%] w-[40%] h-[40%] rounded-full bg-white/[0.02] blur-[120px] bg-shape2" />
-                
-                {/* Interactive Spotlight Overlay */}
-                <motion.div
-                    className="absolute inset-0 z-0 opacity-40 mix-blend-screen"
-                    style={{
-                        background: useMotionTemplate`radial-gradient(600px circle at ${mouseX}px ${mouseY}px, rgba(255,255,255,0.08), transparent 40%)`
-                    }}
-                />
-            </div>
 
             <motion.div
                 className="max-w-4xl mx-auto w-full relative z-10 flex-grow flex flex-col justify-center items-center text-center -mt-[15px]"

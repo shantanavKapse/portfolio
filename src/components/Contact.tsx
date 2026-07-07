@@ -28,7 +28,7 @@ export default function Contact() {
     };
 
     return (
-        <section className="py-20 md:py-24 px-6 bg-background relative" id="contact">
+        <section className="py-20 md:py-24 px-6 bg-transparent relative z-10" id="contact">
             <div className="max-w-5xl mx-auto relative z-10">
                 <motion.div
                     initial="hidden"
@@ -129,7 +129,7 @@ export default function Contact() {
                         <motion.div variants={fadeInUp} className="space-y-6">
                             <a
                                 href="mailto:shantanavkapse73@gmail.com"
-                                className="flex items-center gap-6 group glass-card p-6 md:p-8 transition-all duration-300 hover:-translate-y-2"
+                                className="flex items-center gap-6 group glass-card p-6 md:p-8 hover:-translate-y-2 hover:scale-[1.02]"
                             >
                                 <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.05] group-hover:border-white/[0.1] transition-colors">
                                     <Mail className="w-6 h-6 text-white/80" />
@@ -144,7 +144,7 @@ export default function Contact() {
                                 href="https://github.com/shantanavkapse"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-6 group glass-card p-6 md:p-8 transition-all duration-300 hover:-translate-y-2"
+                                className="flex items-center gap-6 group glass-card p-6 md:p-8 hover:-translate-y-2 hover:scale-[1.02]"
                             >
                                 <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.05] group-hover:border-white/[0.1] transition-colors">
                                     <Github className="w-6 h-6 text-white/80" />
@@ -159,7 +159,7 @@ export default function Contact() {
                                 href="https://linkedin.com/in/shantanav-kapse"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-6 group glass-card p-6 md:p-8 transition-all duration-300 hover:-translate-y-2"
+                                className="flex items-center gap-6 group glass-card p-6 md:p-8 hover:-translate-y-2 hover:scale-[1.02]"
                             >
                                 <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.05] group-hover:border-white/[0.1] transition-colors">
                                     <Linkedin className="w-6 h-6 text-white/80" />

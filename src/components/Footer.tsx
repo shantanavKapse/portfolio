@@ -8,8 +8,7 @@ export default function Footer() {
     };
 
     return (
-        <footer className="border-t border-white/[0.05] bg-background relative overflow-hidden">
-            <div className="absolute inset-0 bg-grid opacity-20 pointer-events-none" />
+        <footer className="border-t border-white/[0.05] bg-transparent relative z-10 overflow-hidden">
             <div className="max-w-5xl mx-auto px-6 py-16 flex flex-col md:flex-row items-center justify-between gap-6 relative z-10">
                 <div className="text-muted text-sm font-light">
                     © {new Date().getFullYear()} Shantanav Kapse. All rights reserved.

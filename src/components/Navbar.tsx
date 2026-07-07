@@ -35,9 +35,9 @@ export default function Navbar() {
                 scrolled ? 'py-6' : 'py-8'
             } flex justify-center`}
         >
-            <div className={`flex items-center justify-between gap-12 rounded-full transition-all duration-300 ${
+            <div className={`flex items-center justify-between gap-12 rounded-full transition-all duration-500 ${
                 scrolled 
-                ? 'bg-[#050505]/70 backdrop-blur-2xl border border-white/10 px-6 py-3 shadow-[0_8px_30px_rgba(0,0,0,0.5)]' 
+                ? 'bg-white/[0.03] backdrop-blur-[40px] border border-white/10 px-6 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]' 
                 : 'px-6 py-3 bg-transparent border border-transparent'
             }`}>
                 <div 

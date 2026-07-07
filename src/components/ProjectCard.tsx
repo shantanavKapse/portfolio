@@ -15,10 +15,10 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         <Link href={`/projects/${project.slug}`} className="block group h-full">
             <motion.div
                 variants={fadeInUp}
-                className="glass-card h-full p-8 md:p-10 flex flex-col gap-6 items-start transition-all duration-300 relative overflow-hidden hover:-translate-y-2"
+                className="glass-card h-full p-8 md:p-10 flex flex-col gap-6 items-start relative overflow-hidden hover:-translate-y-2 hover:scale-[1.02]"
             >
                 {/* Subtle hover gradient */}
-                <div className="absolute inset-0 bg-gradient-to-r from-white/0 to-transparent group-hover:from-white/[0.02] transition-colors duration-500 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-r from-white/0 to-transparent group-hover:from-white/[0.04] transition-colors duration-500 pointer-events-none" />
                 
                 <div className="w-full relative z-10 flex flex-col flex-grow">
                     <p className="text-xs text-white/50 font-medium uppercase tracking-widest mb-4">
