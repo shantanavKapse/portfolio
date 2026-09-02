@@ -30,15 +30,42 @@ const caveat = Caveat({
   variable: "--font-cursive",
 });
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://portfolio-shantanav.vercel.app';
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Shantanav Kapse | Fullstack & Generative AI Engineer",
   description: "Building scalable backends, RAG pipelines, and LLM-powered systems. Specialized in Python, FastAPI, distributed architectures, and production-grade AI infrastructure.",
-  keywords: ["Fullstack Engineer", "Generative AI", "LLM", "RAG", "FastAPI", "Python", "Backend Engineering", "Software Engineer"],
-  authors: [{ name: "Shantanav Kapse" }],
+  keywords: ["Fullstack Engineer", "Generative AI", "LLM", "RAG", "FastAPI", "Python", "Backend Engineering", "Software Engineer", "Distributed Systems"],
+  authors: [{ name: "Shantanav Kapse", url: SITE_URL }],
+  creator: "Shantanav Kapse",
+  alternates: {
+    canonical: '/',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
   openGraph: {
     title: "Shantanav Kapse | Fullstack & Generative AI Engineer",
-    description: "Building scalable backends & AI-powered systems",
+    description: "Building scalable backends, RAG pipelines, and LLM-powered systems. Specialized in Python, FastAPI, and production AI infrastructure.",
+    url: SITE_URL,
+    siteName: "Shantanav Kapse Portfolio",
+    locale: "en_US",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Shantanav Kapse | Fullstack & Generative AI Engineer",
+    description: "Building scalable backends, RAG pipelines, and LLM-powered systems.",
+    creator: "@shantanavKapse",
   },
 };
 

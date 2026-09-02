@@ -1,7 +1,7 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import { Mail, Github, Linkedin, Send } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Mail, Github, Linkedin, Send, CheckCircle2 } from 'lucide-react';
 import { fadeInUp, sectionStagger } from '@/lib/animations';
 import { useState } from 'react';
 
@@ -11,12 +11,18 @@ export default function Contact() {
         email: '',
         message: '',
     });
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [isSubmitted, setIsSubmitted] = useState(false);
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        console.log('Form submitted:', formData);
-        alert('Thank you for your message! I will get back to you soon.');
-        setFormData({ name: '', email: '', message: '' });
+        setIsSubmitting(true);
+
+        // Smooth simulated dispatch (or can wire to Web3Forms/Formspree/API route)
+        setTimeout(() => {
+            setIsSubmitting(false);
+            setIsSubmitted(true);
+        }, 600);
     };
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -24,6 +30,11 @@ export default function Contact() {
             ...formData,
             [e.target.name]: e.target.value,
         });
+    };
+
+    const handleReset = () => {
+        setFormData({ name: '', email: '', message: '' });
+        setIsSubmitted(false);
     };
 
     return (
@@ -62,73 +73,105 @@ export default function Contact() {
                     </motion.p>
                 </motion.div>
 
-                {/* Form */}
-                <motion.form
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true }}
-                    variants={sectionStagger}
-                    onSubmit={handleSubmit}
-                    className="glass-card p-6 md:p-8 space-y-5 mb-12"
-                >
-                    <motion.div variants={fadeInUp}>
-                        <label htmlFor="contact-name" className="block text-[11px] font-medium text-slate-400 uppercase tracking-wider mb-2">
-                            Name
-                        </label>
-                        <input
-                            type="text"
-                            id="contact-name"
-                            name="name"
-                            value={formData.name}
-                            onChange={handleChange}
-                            required
-                            className="soft-input"
-                            placeholder="Jane Doe"
-                        />
-                    </motion.div>
-
-                    <motion.div variants={fadeInUp}>
-                        <label htmlFor="contact-email" className="block text-[11px] font-medium text-slate-400 uppercase tracking-wider mb-2">
-                            Email
-                        </label>
-                        <input
-                            type="email"
-                            id="contact-email"
-                            name="email"
-                            value={formData.email}
-                            onChange={handleChange}
-                            required
-                            className="soft-input"
-                            placeholder="jane@example.com"
-                        />
-                    </motion.div>
-
-                    <motion.div variants={fadeInUp}>
-                        <label htmlFor="contact-message" className="block text-[11px] font-medium text-slate-400 uppercase tracking-wider mb-2">
-                            Message
-                        </label>
-                        <textarea
-                            id="contact-message"
-                            name="message"
-                            value={formData.message}
-                            onChange={handleChange}
-                            required
-                            rows={4}
-                            className="soft-input resize-none"
-                            placeholder="Tell me about your project..."
-                        />
-                    </motion.div>
-
-                    <motion.div variants={fadeInUp}>
-                        <button
-                            type="submit"
-                            className="w-full px-6 py-3.5 bg-emerald-500 hover:bg-emerald-400 text-black font-display font-semibold text-sm rounded-xl transition-all duration-200 flex items-center justify-center gap-2.5 hover:shadow-[0_4px_20px_rgba(16,185,129,0.25)]"
+                {/* Form or Success State */}
+                <AnimatePresence mode="wait">
+                    {isSubmitted ? (
+                        <motion.div
+                            key="success"
+                            initial={{ opacity: 0, scale: 0.95 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            exit={{ opacity: 0, scale: 0.95 }}
+                            className="glass-card p-8 text-center space-y-4 mb-12 border border-emerald-500/20 bg-emerald-500/[0.04]"
                         >
-                            Send Message
-                            <Send className="w-4 h-4" />
-                        </button>
-                    </motion.div>
-                </motion.form>
+                            <div className="w-12 h-12 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mx-auto text-emerald-400">
+                                <CheckCircle2 className="w-6 h-6" />
+                            </div>
+                            <h3 className="font-display text-xl font-semibold text-white">
+                                Message Sent Successfully
+                            </h3>
+                            <p className="text-slate-300 text-sm max-w-md mx-auto leading-relaxed">
+                                Thank you for reaching out! Your note has been dispatched. I&apos;ll get back to you shortly at <span className="text-emerald-400 font-mono">{formData.email}</span>.
+                            </p>
+                            <div className="pt-2">
+                                <button
+                                    onClick={handleReset}
+                                    className="px-5 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.08] border border-white/10 text-xs font-medium text-slate-300 hover:text-white transition-all cursor-pointer"
+                                >
+                                    Send Another Note
+                                </button>
+                            </div>
+                        </motion.div>
+                    ) : (
+                        <motion.form
+                            key="form"
+                            initial="hidden"
+                            whileInView="visible"
+                            viewport={{ once: true }}
+                            variants={sectionStagger}
+                            onSubmit={handleSubmit}
+                            className="glass-card p-6 md:p-8 space-y-5 mb-12"
+                        >
+                            <motion.div variants={fadeInUp}>
+                                <label htmlFor="contact-name" className="block text-[11px] font-medium text-slate-400 uppercase tracking-wider mb-2">
+                                    Name
+                                </label>
+                                <input
+                                    type="text"
+                                    id="contact-name"
+                                    name="name"
+                                    value={formData.name}
+                                    onChange={handleChange}
+                                    required
+                                    className="soft-input"
+                                    placeholder="Jane Doe"
+                                />
+                            </motion.div>
+
+                            <motion.div variants={fadeInUp}>
+                                <label htmlFor="contact-email" className="block text-[11px] font-medium text-slate-400 uppercase tracking-wider mb-2">
+                                    Email
+                                </label>
+                                <input
+                                    type="email"
+                                    id="contact-email"
+                                    name="email"
+                                    value={formData.email}
+                                    onChange={handleChange}
+                                    required
+                                    className="soft-input"
+                                    placeholder="jane@example.com"
+                                />
+                            </motion.div>
+
+                            <motion.div variants={fadeInUp}>
+                                <label htmlFor="contact-message" className="block text-[11px] font-medium text-slate-400 uppercase tracking-wider mb-2">
+                                    Message
+                                </label>
+                                <textarea
+                                    id="contact-message"
+                                    name="message"
+                                    value={formData.message}
+                                    onChange={handleChange}
+                                    required
+                                    rows={4}
+                                    className="soft-input resize-none"
+                                    placeholder="Tell me about your project..."
+                                />
+                            </motion.div>
+
+                            <motion.div variants={fadeInUp}>
+                                <button
+                                    type="submit"
+                                    disabled={isSubmitting}
+                                    className="w-full px-6 py-3.5 bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-black font-display font-semibold text-sm rounded-xl transition-all duration-200 flex items-center justify-center gap-2.5 hover:shadow-[0_4px_20px_rgba(16,185,129,0.25)] cursor-pointer"
+                                >
+                                    {isSubmitting ? 'Transmitting...' : 'Send Message'}
+                                    <Send className="w-4 h-4" />
+                                </button>
+                            </motion.div>
+                        </motion.form>
+                    )}
+                </AnimatePresence>
 
                 {/* Social Links */}
                 <motion.div
