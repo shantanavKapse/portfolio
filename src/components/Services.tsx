@@ -1,90 +1,223 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { useRef, useState, useEffect, useCallback } from 'react';
+import { motion, useInView } from 'framer-motion';
 import { Server, Brain, Layers } from 'lucide-react';
-import { fadeInUp, staggerContainer } from '@/lib/animations';
+import { fadeInUp, sectionStagger } from '@/lib/animations';
 
-const services = [
+const capabilities = [
     {
         icon: Server,
         title: 'Backend Engineering',
-        description: 'High-performance APIs & Microservices built with FastAPI, Django, and Node.',
+        description: 'High-performance APIs & Microservices. FastAPI, Django, Node. Sub-100ms latency at scale.',
     },
     {
         icon: Brain,
         title: 'AI & LLM Integration',
-        description: 'RAG pipelines, Conversational AI, and Automation agents tailored for scale.',
+        description: 'RAG pipelines, conversational AI, automation agents. Prototype to production-grade.',
     },
     {
         icon: Layers,
         title: 'Full-Stack Development',
-        description: 'End-to-end applications ensuring seamless integration from database to UI.',
+        description: 'End-to-end applications from database to UI. Architecture through deployment.',
     },
 ];
 
+const STREAMING_TOKENS = `A Retrieval-Augmented Generation (RAG) pipeline operates in three stages. First, the user query is transformed into a dense vector embedding using a model like sentence-transformers. This embedding is then used to perform approximate nearest-neighbor search against a vector database such as QDrant or Pinecone, retrieving the top-k most semantically relevant document chunks. Finally, these retrieved chunks are injected into the LLM's context window alongside the original query, enabling the model to generate a grounded, factually accurate response with source attribution. The key architectural decisions involve chunk size optimization, embedding model selection, and re-ranking strategies to maximize retrieval precision.`;
+
+function TelemetrySandbox() {
+    const ref = useRef<HTMLDivElement>(null);
+    const isInView = useInView(ref, { once: true, margin: '-100px' });
+    const [tokens, setTokens] = useState('');
+    const [tokenCount, setTokenCount] = useState(0);
+    const [status, setStatus] = useState<'idle' | 'streaming' | 'complete'>('idle');
+    const [ttft, setTtft] = useState<number | null>(null);
+    const [tokensPerSec, setTokensPerSec] = useState<number | null>(null);
+    const startTimeRef = useRef<number>(0);
+    const firstTokenTimeRef = useRef<number>(0);
+    const tokenWords = useRef(STREAMING_TOKENS.split(' '));
+    const indexRef = useRef(0);
+
+    const startStreaming = useCallback(() => {
+        setTokens('');
+        setTokenCount(0);
+        setStatus('streaming');
+        setTtft(null);
+        setTokensPerSec(null);
+        indexRef.current = 0;
+        startTimeRef.current = performance.now();
+
+        const ttftDelay = 80 + Math.random() * 120;
+        setTimeout(() => {
+            firstTokenTimeRef.current = performance.now();
+            setTtft(Math.round(firstTokenTimeRef.current - startTimeRef.current));
+        }, ttftDelay);
+    }, []);
+
+    useEffect(() => {
+        if (isInView && status === 'idle') {
+            const timer = setTimeout(startStreaming, 500);
+            return () => clearTimeout(timer);
+        }
+    }, [isInView, status, startStreaming]);
+
+    useEffect(() => {
+        if (status !== 'streaming') return;
+
+        const interval = setInterval(() => {
+            if (indexRef.current >= tokenWords.current.length) {
+                clearInterval(interval);
+                setStatus('complete');
+                const elapsed = (performance.now() - firstTokenTimeRef.current) / 1000;
+                setTokensPerSec(Math.round((tokenWords.current.length / elapsed) * 10) / 10);
+                return;
+            }
+
+            indexRef.current += 1;
+            setTokens(tokenWords.current.slice(0, indexRef.current).join(' '));
+            setTokenCount(indexRef.current);
+
+            if (firstTokenTimeRef.current > 0) {
+                const elapsed = (performance.now() - firstTokenTimeRef.current) / 1000;
+                if (elapsed > 0) {
+                    setTokensPerSec(Math.round((indexRef.current / elapsed) * 10) / 10);
+                }
+            }
+        }, 30 + Math.random() * 40);
+
+        return () => clearInterval(interval);
+    }, [status]);
+
+    return (
+        <div ref={ref} className="terminal-window">
+            <div className="terminal-titlebar">
+                <div className="flex items-center gap-2">
+                    <span className="terminal-dot bg-[#ff5f57]" />
+                    <span className="terminal-dot bg-[#febc2e]" />
+                    <span className="terminal-dot bg-[#28c840]" />
+                </div>
+                <span className="text-xs text-slate-500 font-mono ml-4">
+                    llm-telemetry
+                </span>
+            </div>
+
+            <div className="terminal-body">
+                <div className="mb-3">
+                    <span className="text-slate-500 font-mono text-[10px] uppercase tracking-wider">prompt</span>
+                    <p className="text-slate-400 text-xs mt-1 font-mono">
+                        &quot;Explain the architecture of a RAG pipeline.&quot;
+                    </p>
+                </div>
+
+                <div className="border-t border-white/[0.06] my-3" />
+
+                <div className="min-h-[120px]">
+                    <span className="text-slate-500 font-mono text-[10px] uppercase tracking-wider">response</span>
+                    <p className="text-slate-300 text-xs mt-1 font-mono leading-relaxed">
+                        {tokens}
+                        {status === 'streaming' && (
+                            <span className="cursor-blink text-emerald-400 ml-0.5">▋</span>
+                        )}
+                    </p>
+                </div>
+
+                <div className="border-t border-white/[0.06] my-3" />
+
+                <div className="flex flex-wrap gap-2">
+                    <span className={`metric-badge ${ttft !== null ? 'metric-badge-active' : 'metric-badge-idle'}`}>
+                        TTFT: {ttft !== null ? `${ttft}ms` : '---'}
+                    </span>
+                    <span className={`metric-badge ${tokensPerSec !== null ? 'metric-badge-active' : 'metric-badge-idle'}`}>
+                        tokens/sec: {tokensPerSec !== null ? tokensPerSec : '---'}
+                    </span>
+                    <span className="metric-badge metric-badge-idle">
+                        tokens: {tokenCount}
+                    </span>
+                    <span className="metric-badge metric-badge-idle">
+                        model: gpt-4-turbo
+                    </span>
+                    <span className={`metric-badge ${
+                        status === 'streaming' ? 'metric-badge-active' : 'metric-badge-idle'
+                    }`}>
+                        <span className={`w-1.5 h-1.5 rounded-full ${
+                            status === 'streaming' ? 'bg-emerald-400 status-pulse' : status === 'complete' ? 'bg-slate-500' : 'bg-slate-600'
+                        }`} />
+                        {status}
+                    </span>
+                </div>
+            </div>
+        </div>
+    );
+}
+
 export default function Services() {
     return (
-        <section className="py-24 md:py-32 px-6 relative z-10 bg-transparent overflow-hidden" id="services">
-            {/* Subtle background decoration */}
-            <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/[0.1] to-transparent" />
-            <div className="absolute -top-[300px] left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-primary/[0.03] rounded-full blur-[120px] pointer-events-none" />
-
-            <div className="max-w-5xl mx-auto relative z-10">
+        <section id="services" className="section-darker relative py-24 md:py-32 px-6 md:px-10">
+            <div className="max-w-6xl mx-auto relative z-10">
                 <motion.div
                     initial="hidden"
                     whileInView="visible"
-                    viewport={{ once: true, margin: '-100px' }}
-                    variants={staggerContainer}
-                    className="mb-16 md:mb-24 text-center md:text-left flex flex-col md:flex-row md:items-end justify-between gap-8"
+                    viewport={{ once: true }}
+                    variants={sectionStagger}
+                    className="mb-14 md:mb-16"
                 >
-                    <div className="max-w-2xl">
-                        <motion.h2
-                            variants={fadeInUp}
-                            className="text-4xl md:text-6xl font-semibold mb-6 text-gradient tracking-tighter"
-                        >
-                            Capabilities.
-                        </motion.h2>
-                        <motion.p
-                            variants={fadeInUp}
-                            className="text-muted text-lg leading-relaxed font-light"
-                        >
-                            Specialized expertise in building scalable, production-ready systems with a focus on simplicity, precision, and performance.
-                        </motion.p>
-                    </div>
+                    <motion.p
+                        variants={fadeInUp}
+                        className="text-xs font-medium uppercase tracking-[0.2em] text-emerald-400/70 mb-3"
+                    >
+                        What I Do
+                    </motion.p>
+                    <motion.h2
+                        variants={fadeInUp}
+                        className="font-display text-3xl md:text-4xl font-bold tracking-tight text-white"
+                    >
+                        Capabilities
+                    </motion.h2>
                 </motion.div>
 
-                <motion.div
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, margin: '-100px' }}
-                    variants={staggerContainer}
-                    className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
-                >
-                    {services.map((service, index) => {
-                        const Icon = service.icon;
-                        return (
-                            <motion.div
-                                key={index}
-                                variants={fadeInUp}
-                                className={`glass-card p-8 md:p-10 relative group overflow-hidden hover:-translate-y-2 hover:scale-[1.02] h-full flex flex-col ${index === 0 ? "md:col-span-2 lg:col-span-1" : "md:col-span-1"}`}
-                            >
-                                <div className="absolute inset-0 bg-gradient-to-br from-white/[0.03] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-                                
-                                <div className="relative z-10 flex flex-col flex-grow">
-                                    <div className="mb-8 inline-flex p-4 rounded-2xl bg-white/[0.03] border border-white/[0.05] group-hover:border-white/[0.1] group-hover:bg-white/[0.05] transition-all duration-300 w-fit">
-                                        <Icon className="w-6 h-6 text-white" strokeWidth={1.5} />
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14">
+                    {/* Left: Capabilities */}
+                    <motion.div
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={{ once: true }}
+                        variants={sectionStagger}
+                        className="space-y-5"
+                    >
+                        {capabilities.map((cap) => {
+                            const Icon = cap.icon;
+                            return (
+                                <motion.div
+                                    key={cap.title}
+                                    variants={fadeInUp}
+                                    className="glass-card p-5 flex items-start gap-4 group"
+                                >
+                                    <div className="p-2.5 rounded-xl bg-white/[0.04] border border-white/[0.06] group-hover:border-emerald-500/20 group-hover:bg-emerald-500/[0.06] transition-all shrink-0">
+                                        <Icon className="w-5 h-5 text-slate-400 group-hover:text-emerald-400 transition-colors" strokeWidth={1.5} />
                                     </div>
-                                    <h3 className="text-xl md:text-2xl font-medium mb-4 text-foreground tracking-tight group-hover:text-white transition-colors">
-                                        {service.title}
-                                    </h3>
-                                    <p className="text-muted leading-relaxed font-light group-hover:text-zinc-300 transition-colors flex-grow">
-                                        {service.description}
-                                    </p>
-                                </div>
-                            </motion.div>
-                        );
-                    })}
-                </motion.div>
+                                    <div>
+                                        <h3 className="font-display text-[15px] font-semibold text-white mb-1.5">
+                                            {cap.title}
+                                        </h3>
+                                        <p className="text-sm text-slate-400 leading-relaxed">
+                                            {cap.description}
+                                        </p>
+                                    </div>
+                                </motion.div>
+                            );
+                        })}
+                    </motion.div>
+
+                    {/* Right: Telemetry */}
+                    <motion.div
+                        initial={{ opacity: 0, y: 24 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.5, delay: 0.2 }}
+                    >
+                        <TelemetrySandbox />
+                    </motion.div>
+                </div>
             </div>
         </section>
     );
