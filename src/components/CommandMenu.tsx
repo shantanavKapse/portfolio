@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
+import { useRouter, usePathname } from 'next/navigation';
 
 const navItems = [
     { id: 'hero', label: 'Home', shortcut: '~' },
@@ -15,6 +16,8 @@ const navItems = [
 export default function CommandMenu() {
     const [open, setOpen] = useState(false);
     const menuRef = useRef<HTMLDivElement>(null);
+    const router = useRouter();
+    const pathname = usePathname();
 
     // Close on click outside
     useEffect(() => {
@@ -46,12 +49,24 @@ export default function CommandMenu() {
     }, []);
 
     const handleNavigate = (id: string) => {
-        const el = document.getElementById(id);
-        if (el) {
-            el.scrollIntoView({ behavior: 'smooth' });
-        }
         setOpen(false);
+        const isHomePage = pathname === '/';
+
+        if (isHomePage) {
+            // Scroll smoothly and update hash in URL
+            const el = document.getElementById(id);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth' });
+                // Update URL hash without triggering a page reload
+                const hash = id === 'hero' ? '' : `#${id}`;
+                window.history.pushState(null, '', hash || '/');
+            }
+        } else {
+            // On other pages (e.g. /projects/[slug]), navigate to homepage section
+            router.push(id === 'hero' ? '/' : `/#${id}`);
+        }
     };
+
 
     return (
         <div ref={menuRef} className="fixed top-7 right-8 md:top-8 md:right-10" style={{ zIndex: 200 }}>

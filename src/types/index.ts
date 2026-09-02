@@ -10,16 +10,3 @@ export interface Project {
   image?: string;
   githubUrl?: string;
 }
-
-export interface Service {
-  icon: string;
-  title: string;
-  description: string;
-}
-
-export interface Experience {
-  title: string;
-  period: string;
-  description: string;
-  current: boolean;
-}
