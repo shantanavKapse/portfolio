@@ -23,7 +23,7 @@ const capabilities = [
     },
 ];
 
-const STREAMING_TOKENS = `A Retrieval-Augmented Generation (RAG) pipeline operates in three stages. First, the user query is transformed into a dense vector embedding using a model like sentence-transformers. This embedding is then used to perform approximate nearest-neighbor search against a vector database such as QDrant or Pinecone, retrieving the top-k most semantically relevant document chunks. Finally, these retrieved chunks are injected into the LLM's context window alongside the original query, enabling the model to generate a grounded, factually accurate response with source attribution. The key architectural decisions involve chunk size optimization, embedding model selection, and re-ranking strategies to maximize retrieval precision.`;
+const STREAMING_TOKENS = `Shantanav Kapse is a Fullstack & Generative AI Engineer with 4+ years of production experience architecting high-throughput distributed backends and production LLM systems. Across Turing, Worth Technologies, and Odanta, he specialized in scaling microservices, event-driven architectures with Apache Kafka, and low-latency APIs handling 10,000+ req/sec. In Generative AI, he engineers production RAG pipelines, autonomous agents, and vector search with QDrant and LangChain. Currently an Independent Consultant, he partners with startups and enterprise teams to deliver resilient, production-grade applications.`;
 
 function TelemetrySandbox() {
     const ref = useRef<HTMLDivElement>(null);
@@ -89,7 +89,7 @@ function TelemetrySandbox() {
     }, [status]);
 
     return (
-        <div ref={ref} className="terminal-window">
+        <div ref={ref} className="terminal-window h-[460px] sm:h-[450px] lg:h-full lg:min-h-[460px] flex flex-col justify-between">
             <div className="terminal-titlebar">
                 <div className="flex items-center gap-2">
                     <span className="terminal-dot bg-[#ff5f57]" />
@@ -101,49 +101,53 @@ function TelemetrySandbox() {
                 </span>
             </div>
 
-            <div className="terminal-body">
-                <div className="mb-3">
-                    <span className="text-slate-500 font-mono text-[10px] uppercase tracking-wider">prompt</span>
-                    <p className="text-slate-400 text-xs mt-1 font-mono">
-                        &quot;Explain the architecture of a RAG pipeline.&quot;
-                    </p>
+            <div className="terminal-body flex-1 flex flex-col justify-between">
+                <div>
+                    <div className="mb-3">
+                        <span className="text-slate-500 font-mono text-[10px] uppercase tracking-wider">prompt</span>
+                        <p className="text-slate-400 text-xs mt-1 font-mono">
+                            &quot;Summarize Shantanav&apos;s background, work experience, and core capabilities.&quot;
+                        </p>
+                    </div>
+
+                    <div className="border-t border-white/[0.06] my-3" />
+
+                    <div className="h-[225px] sm:h-[210px] md:h-[200px] lg:h-[220px] overflow-hidden">
+                        <span className="text-slate-500 font-mono text-[10px] uppercase tracking-wider">response</span>
+                        <p className="text-slate-300 text-xs mt-1 font-mono leading-relaxed">
+                            {tokens}
+                            {status === 'streaming' && (
+                                <span className="cursor-blink text-emerald-400 ml-0.5">▋</span>
+                            )}
+                        </p>
+                    </div>
                 </div>
 
-                <div className="border-t border-white/[0.06] my-3" />
+                <div className="mt-4">
+                    <div className="border-t border-white/[0.06] mb-3" />
 
-                <div className="min-h-[120px]">
-                    <span className="text-slate-500 font-mono text-[10px] uppercase tracking-wider">response</span>
-                    <p className="text-slate-300 text-xs mt-1 font-mono leading-relaxed">
-                        {tokens}
-                        {status === 'streaming' && (
-                            <span className="cursor-blink text-emerald-400 ml-0.5">▋</span>
-                        )}
-                    </p>
-                </div>
-
-                <div className="border-t border-white/[0.06] my-3" />
-
-                <div className="flex flex-wrap gap-2">
-                    <span className={`metric-badge ${ttft !== null ? 'metric-badge-active' : 'metric-badge-idle'}`}>
-                        TTFT: {ttft !== null ? `${ttft}ms` : '---'}
-                    </span>
-                    <span className={`metric-badge ${tokensPerSec !== null ? 'metric-badge-active' : 'metric-badge-idle'}`}>
-                        tokens/sec: {tokensPerSec !== null ? tokensPerSec : '---'}
-                    </span>
-                    <span className="metric-badge metric-badge-idle">
-                        tokens: {tokenCount}
-                    </span>
-                    <span className="metric-badge metric-badge-idle">
-                        model: gpt-4-turbo
-                    </span>
-                    <span className={`metric-badge ${
-                        status === 'streaming' ? 'metric-badge-active' : 'metric-badge-idle'
-                    }`}>
-                        <span className={`w-1.5 h-1.5 rounded-full ${
-                            status === 'streaming' ? 'bg-emerald-400 status-pulse' : status === 'complete' ? 'bg-slate-500' : 'bg-slate-600'
-                        }`} />
-                        {status}
-                    </span>
+                    <div className="flex flex-wrap gap-2">
+                        <span className={`metric-badge ${ttft !== null ? 'metric-badge-active' : 'metric-badge-idle'}`}>
+                            TTFT: {ttft !== null ? `${ttft}ms` : '---'}
+                        </span>
+                        <span className={`metric-badge ${tokensPerSec !== null ? 'metric-badge-active' : 'metric-badge-idle'}`}>
+                            tokens/sec: {tokensPerSec !== null ? tokensPerSec : '---'}
+                        </span>
+                        <span className="metric-badge metric-badge-idle">
+                            tokens: {tokenCount}
+                        </span>
+                        <span className="metric-badge metric-badge-idle">
+                            model: gpt-4-turbo
+                        </span>
+                        <span className={`metric-badge ${
+                            status === 'streaming' ? 'metric-badge-active' : 'metric-badge-idle'
+                        }`}>
+                            <span className={`w-1.5 h-1.5 rounded-full ${
+                                status === 'streaming' ? 'bg-emerald-400 status-pulse' : status === 'complete' ? 'bg-slate-500' : 'bg-slate-600'
+                            }`} />
+                            {status}
+                        </span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -175,14 +179,14 @@ export default function Services() {
                     </motion.h2>
                 </motion.div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14">
-                    {/* Left: Capabilities */}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
+                    {/* Left: Capabilities (equal height matching the terminal component) */}
                     <motion.div
                         initial="hidden"
                         whileInView="visible"
                         viewport={{ once: true }}
                         variants={sectionStagger}
-                        className="space-y-5"
+                        className="flex flex-col justify-between gap-4 lg:gap-5 h-full"
                     >
                         {capabilities.map((cap) => {
                             const Icon = cap.icon;
@@ -190,13 +194,13 @@ export default function Services() {
                                 <motion.div
                                     key={cap.title}
                                     variants={fadeInUp}
-                                    className="glass-card p-5 flex items-start gap-4 group"
+                                    className="glass-card p-5 md:p-6 flex items-center gap-4.5 group flex-1"
                                 >
-                                    <div className="p-2.5 rounded-xl bg-white/[0.04] border border-white/[0.06] group-hover:border-emerald-500/20 group-hover:bg-emerald-500/[0.06] transition-all shrink-0">
+                                    <div className="p-3 rounded-xl bg-white/[0.04] border border-white/[0.06] group-hover:border-emerald-500/20 group-hover:bg-emerald-500/[0.06] transition-all shrink-0">
                                         <Icon className="w-5 h-5 text-slate-400 group-hover:text-emerald-400 transition-colors" strokeWidth={1.5} />
                                     </div>
                                     <div>
-                                        <h3 className="font-display text-[15px] font-semibold text-white mb-1.5">
+                                        <h3 className="font-display text-[15px] font-semibold text-white mb-1">
                                             {cap.title}
                                         </h3>
                                         <p className="text-sm text-slate-400 leading-relaxed">
@@ -208,12 +212,13 @@ export default function Services() {
                         })}
                     </motion.div>
 
-                    {/* Right: Telemetry */}
+                    {/* Right: Telemetry Terminal */}
                     <motion.div
                         initial={{ opacity: 0, y: 24 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.5, delay: 0.2 }}
+                        className="h-full flex flex-col"
                     >
                         <TelemetrySandbox />
                     </motion.div>

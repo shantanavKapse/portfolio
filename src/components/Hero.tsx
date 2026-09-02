@@ -115,7 +115,7 @@ export default function Hero() {
             className="h-screen max-h-screen px-3 sm:px-6 md:px-8 bg-[#0f1117] relative flex flex-col overflow-hidden"
         >
             {/* Centered content shifted slightly down */}
-            <div className="max-w-3xl mx-auto w-full relative z-10 flex-1 flex flex-col justify-center min-h-0 pt-6 sm:pt-10 md:pt-14">
+            <div className="max-w-3xl mx-auto w-full relative z-10 flex-1 flex flex-col justify-center min-h-0 pt-3 sm:pt-6 md:pt-8">
                 {/* Terminal Window */}
                 <motion.div
                     initial={{ opacity: 0, y: 18 }}
@@ -134,7 +134,7 @@ export default function Hero() {
                         </span>
                     </div>
 
-                    <div className="terminal-body text-[10px] sm:text-[11px] md:text-[12px] leading-[1.4] overflow-x-auto">
+                    <div className="terminal-body h-[350px] sm:h-[445px] md:h-[490px] text-[10px] sm:text-[11px] md:text-[12px] leading-[1.4] overflow-x-auto overflow-y-hidden">
                         {/* Initial Command Line */}
                         <div className="flex items-center mb-2.5">
                             <span className="text-emerald-400 mr-2 select-none font-bold">❯</span>

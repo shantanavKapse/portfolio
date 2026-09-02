@@ -68,8 +68,7 @@ function TimelineNode({
                             {exp.title}
                         </h3>
                         {exp.current && (
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-medium uppercase tracking-wider rounded-full">
-                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 status-pulse" />
+                            <span className="px-2.5 py-0.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-medium uppercase tracking-wider rounded-full">
                                 Current
                             </span>
                         )}
