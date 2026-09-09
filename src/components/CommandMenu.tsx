@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Terminal, Cpu, Code2, Briefcase, Mail, X } from 'lucide-react';
+import { Terminal, Cpu, Code2, Briefcase, Mail, BookOpen, X } from 'lucide-react';
 import { useRouter, usePathname } from 'next/navigation';
 
 interface AppTile {
@@ -46,6 +46,14 @@ const appTiles: AppTile[] = [
         gradient: 'from-[#d97706] via-[#b45309] to-[#78350f]',
         border: 'border-amber-400/30',
         iconColor: 'text-amber-200',
+    },
+    {
+        id: 'articles',
+        label: 'Articles',
+        icon: BookOpen,
+        gradient: 'from-[#7c3aed] via-[#6d28d9] to-[#4c1d95]',
+        border: 'border-purple-400/30',
+        iconColor: 'text-purple-200',
     },
     {
         id: 'contact',

@@ -1,7 +1,7 @@
 'use client';
 
 import { motion, AnimatePresence } from 'framer-motion';
-import { Mail, Github, Linkedin, Send, CheckCircle2 } from 'lucide-react';
+import { Mail, Github, Linkedin, Send, CheckCircle2, BookOpen } from 'lucide-react';
 import { fadeInUp, sectionStagger } from '@/lib/animations';
 import { useState } from 'react';
 
@@ -40,7 +40,7 @@ export default function Contact() {
     return (
         <section
             id="contact"
-            className="section-dark relative py-24 md:py-32 px-6 md:px-10"
+            className="section-darker relative py-24 md:py-32 px-6 md:px-10"
         >
             <div className="ambient-glow bg-emerald-500/8 w-[500px] h-[500px] top-20 right-0" />
 
@@ -179,26 +179,15 @@ export default function Contact() {
                     whileInView="visible"
                     viewport={{ once: true }}
                     variants={sectionStagger}
-                    className="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-6"
+                    className="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-6 pt-2"
                 >
                     <motion.a
                         variants={fadeInUp}
                         href="mailto:shantanavkapse73@gmail.com"
                         className="inline-flex items-center gap-2.5 text-[13px] text-slate-400 hover:text-emerald-400 transition-colors"
                     >
-                        <Mail className="w-4 h-4" />
-                        shantanavkapse73@gmail.com
-                    </motion.a>
-
-                    <motion.a
-                        variants={fadeInUp}
-                        href="https://github.com/shantanavkapse"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2.5 text-[13px] text-slate-400 hover:text-white transition-colors"
-                    >
-                        <Github className="w-4 h-4" />
-                        @shantanavKapse
+                        <Mail className="w-4 h-4 shrink-0 text-slate-500" />
+                        <span className="truncate">shantanavkapse73@gmail.com</span>
                     </motion.a>
 
                     <motion.a
@@ -208,8 +197,30 @@ export default function Contact() {
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-2.5 text-[13px] text-slate-400 hover:text-white transition-colors"
                     >
-                        <Linkedin className="w-4 h-4" />
-                        shantanav-kapse
+                        <Linkedin className="w-4 h-4 shrink-0 text-slate-500" />
+                        <span className="truncate">shantanav-kapse</span>
+                    </motion.a>
+
+                    <motion.a
+                        variants={fadeInUp}
+                        href="https://github.com/shantanavkapse"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2.5 text-[13px] text-slate-400 hover:text-white transition-colors"
+                    >
+                        <Github className="w-4 h-4 shrink-0 text-slate-500" />
+                        <span className="truncate">@shantanavKapse</span>
+                    </motion.a>
+
+                    <motion.a
+                        variants={fadeInUp}
+                        href="https://dev.to/shantanavkapse73"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2.5 text-[13px] text-slate-400 hover:text-white transition-colors"
+                    >
+                        <BookOpen className="w-4 h-4 shrink-0 text-slate-500" />
+                        <span className="truncate">dev.to/shantanavkapse73</span>
                     </motion.a>
                 </motion.div>
             </div>
