@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
+import ToptalBadge, { ToptalPillBadge } from '@/components/ToptalBadge';
 
 const BOOT_COMMAND = 'whoami';
 
@@ -116,13 +117,15 @@ export default function Hero() {
         >
             {/* Centered content shifted slightly down */}
             <div className="max-w-3xl mx-auto w-full relative z-10 flex-1 flex flex-col justify-center min-h-0 pt-3 sm:pt-6 md:pt-8">
-                {/* Terminal Window */}
-                <motion.div
-                    initial={{ opacity: 0, y: 18 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.4 }}
-                    className="terminal-window"
-                >
+                {/* Terminal Window & Floating Badges */}
+                <div className="relative">
+                    {/* Terminal Window */}
+                    <motion.div
+                        initial={{ opacity: 0, y: 18 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.4 }}
+                        className="terminal-window"
+                    >
                     <div className="terminal-titlebar">
                         <div className="flex items-center gap-2">
                             <span className="terminal-dot bg-[#ff5f57]" />
@@ -198,7 +201,18 @@ export default function Hero() {
                         )}
                     </div>
                 </motion.div>
+
+                {/* Floating Toptal Badge at Top Right of Terminal Window */}
+                <div className="hidden sm:block absolute -top-8 sm:-top-10 right-0 sm:-right-6 md:-right-10 lg:-right-14 xl:-right-16 z-20 pointer-events-auto">
+                    <ToptalBadge />
+                </div>
             </div>
+
+            {/* Mobile Badge: sleek interactive pill under terminal on mobile (< sm) */}
+            <div className="sm:hidden flex justify-center mt-3">
+                <ToptalPillBadge />
+            </div>
+        </div>
 
             {/* Bottom scroll indicator */}
             <motion.div
